@@ -1,115 +1,484 @@
 <!DOCTYPE html>
-<html lang="en-us">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Horiseon Online SEO, Repustation and Marketing Services</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Horiseon — SEO, Online Reputation &amp; Social Media Marketing</title>
+  <meta name="description" content="Horiseon helps businesses get found and get chosen with search engine optimization, online reputation management, and social media marketing.">
+  <meta name="theme-color" content="#0a2436">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Horiseon">
+  <meta property="og:title" content="Horiseon — SEO, Online Reputation &amp; Social Media Marketing">
+  <meta property="og:description" content="Get found. Get trusted. Get chosen. Horiseon grows your visibility with SEO, reputation management, and social media marketing.">
+  <meta property="og:image" content="assets/images/digital-marketing-meeting.jpg">
+  <meta property="og:image:alt" content="A digital marketing team meeting around a table">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Horiseon — SEO, Online Reputation &amp; Social Media Marketing">
+  <meta name="twitter:description" content="Get found. Get trusted. Get chosen. SEO, reputation management, and social media marketing from Horiseon.">
+  <meta name="twitter:image" content="assets/images/digital-marketing-meeting.jpg">
+
+  <!-- Add to Home Screen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Horiseon">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Inline SVG favicon: an "H" whose crossbar is a rising search signal -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2436'/%3E%3Cpath d='M18 14v36M46 14v36' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M18 38l10-9 7 6 11-13' fill='none' stroke='%233fd2c0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <style>
+    :root{
+      --ink:#0a2436;
+      --ink-2:#103a56;
+      --brand:#005f9e;
+      --brand-bright:#0b84c9;
+      --teal:#0e7c86;
+      --mint:#3fd2c0;
+      --amber:#ffb454;
+      --paper:#f5f8f7;
+      --card:#ffffff;
+      --text:#1c2f3d;
+      --muted:#47606f;
+      --line:#dbe7ea;
+      --radius:24px;
+      --shadow:0 24px 50px -24px rgba(10,36,54,.35);
+      --header-h:72px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-top:calc(var(--header-h) + 16px)}
+    @media (prefers-reduced-motion:no-preference){
+      html{scroll-behavior:smooth}
+    }
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      color:var(--text);
+      background:var(--paper);
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:var(--brand)}
+    :focus-visible{
+      outline:3px solid var(--amber);
+      outline-offset:3px;
+      border-radius:6px;
+    }
+    .skip-link{
+      position:absolute;left:16px;top:-64px;z-index:200;
+      background:var(--amber);color:var(--ink);
+      padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;
+      transition:top .2s ease;
+    }
+    .skip-link:focus{top:12px}
+    .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+    /* ---------- Header / sticky nav ---------- */
+    .site-header{
+      position:sticky;top:0;z-index:100;
+      background:rgba(10,36,54,.92);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .nav-bar{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .logo{
+      color:#fff;text-decoration:none;font-weight:800;
+      font-size:1.75rem;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+    }
+    .logo .seo{color:var(--mint)}
+    .logo small{
+      display:block;font-size:.58rem;font-weight:700;letter-spacing:.32em;
+      text-transform:uppercase;color:#b9d4e2;margin-top:4px;
+    }
+    .nav-links{
+      display:flex;align-items:center;gap:6px;
+      list-style:none;margin:0;padding:0;
+    }
+    .nav-links a{
+      color:#e8f3f8;text-decoration:none;font-weight:600;font-size:.98rem;
+      padding:10px 14px;border-radius:999px;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+    .nav-links a.nav-cta{
+      background:var(--amber);color:var(--ink);margin-left:10px;
+    }
+    .nav-links a.nav-cta:hover{background:#ffc478;color:var(--ink)}
+    .menu-button{
+      display:none;align-items:center;gap:10px;
+      background:transparent;border:1px solid rgba(255,255,255,.4);
+      color:#fff;font:inherit;font-weight:700;
+      padding:9px 16px;border-radius:999px;cursor:pointer;
+    }
+    .menu-button .bars{display:inline-flex;flex-direction:column;gap:4px}
+    .menu-button .bars span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
+
+    /* ---------- Hero ---------- */
+    .hero{
+      position:relative;isolation:isolate;color:#fff;
+      background:
+        linear-gradient(100deg,rgba(6,26,40,.94) 0%,rgba(8,42,64,.82) 46%,rgba(8,42,64,.38) 100%),
+        url("assets/images/digital-marketing-meeting.jpg") center / cover no-repeat;
+    }
+    .hero-inner{padding:clamp(72px,11vw,140px) 0 clamp(64px,9vw,110px);max-width:760px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:.8rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+      color:var(--mint);margin:0 0 20px;
+    }
+    .eyebrow::before{content:"";width:34px;height:2px;background:var(--mint)}
+    .hero h1{
+      margin:0 0 22px;font-size:clamp(2.6rem,6.5vw,4.6rem);
+      line-height:1.04;letter-spacing:-.03em;font-weight:850;
+    }
+    .hero h1 .accent{color:var(--mint)}
+    .hero .lede{font-size:clamp(1.08rem,2vw,1.3rem);color:#dcedf5;margin:0 0 36px;max-width:58ch}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{
+      display:inline-block;text-decoration:none;font-weight:750;
+      padding:14px 28px;border-radius:999px;font-size:1rem;
+    }
+    .btn-primary{background:var(--amber);color:var(--ink)}
+    .btn-primary:hover{background:#ffc478}
+    .btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+    .btn-ghost:hover{background:rgba(255,255,255,.14)}
+    .hero-pillars{
+      display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;
+      margin:52px 0 0;padding:24px 0 0;border-top:1px solid rgba(255,255,255,.25);
+      font-weight:700;color:#e8f3f8;
+    }
+    .hero-pillars li::before{content:"✓ ";color:var(--mint);font-weight:900}
+
+    /* ---------- Sections ---------- */
+    section{scroll-margin-top:calc(var(--header-h) + 12px)}
+    .section{padding:clamp(64px,9vw,104px) 0}
+    .section-tight-top{padding-top:0}
+    .section-head{max-width:720px;margin-bottom:clamp(36px,5vw,56px)}
+    .section-head .eyebrow{color:var(--teal)}
+    .section-head .eyebrow::before{background:var(--teal)}
+    .section-head h2{
+      margin:0 0 14px;font-size:clamp(2rem,4.4vw,3rem);
+      line-height:1.12;letter-spacing:-.025em;color:var(--ink);
+    }
+    .section-head p{margin:0;color:var(--muted);font-size:1.1rem}
+
+    /* ---------- Service cards ---------- */
+    .services-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:26px;align-items:start;
+    }
+    .service-card{
+      background:var(--card);border:1px solid var(--line);
+      border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+      scroll-margin-top:calc(var(--header-h) + 16px);
+      display:flex;flex-direction:column;height:100%;
+    }
+    @media (min-width:961px){
+      .service-card:nth-child(2){margin-top:36px}
+    }
+    .service-media{overflow:hidden;aspect-ratio:16/10;background:var(--ink-2)}
+    .service-media img{width:100%;height:100%;object-fit:cover}
+    @media (prefers-reduced-motion:no-preference){
+      .service-media img{transition:transform .6s ease}
+      .service-card:hover .service-media img{transform:scale(1.05)}
+      .service-card{transition:transform .35s ease,box-shadow .35s ease}
+      .service-card:hover{transform:translateY(-6px)}
+    }
+    .service-body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1}
+    .service-num{
+      font-size:.82rem;font-weight:850;letter-spacing:.22em;color:var(--teal);
+    }
+    .service-body h3{margin:0;font-size:1.45rem;line-height:1.25;color:var(--ink);letter-spacing:-.015em}
+    .service-body p{margin:0;color:var(--muted)}
+    .service-tag{
+      margin-top:auto;padding-top:8px;font-weight:750;color:var(--brand);font-size:.95rem;
+    }
+
+    /* ---------- Benefits ---------- */
+    .benefits-band{
+      background:
+        radial-gradient(720px 360px at 88% -10%,rgba(63,210,192,.28),transparent 60%),
+        linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 62%,#0d4a63 100%);
+      color:#fff;border-radius:clamp(24px,4vw,40px);
+      padding:clamp(44px,6vw,72px) clamp(26px,5vw,64px);
+    }
+    .benefits-band .section-head{margin-bottom:44px}
+    .benefits-band .section-head h2{color:#fff}
+    .benefits-band .section-head p{color:#c4dde9}
+    .benefits-band .eyebrow{color:var(--mint)}
+    .benefits-band .eyebrow::before{background:var(--mint)}
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .benefit{
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:20px;padding:30px 26px;
+    }
+    .benefit-icon{
+      width:76px;height:76px;border-radius:50%;
+      background:#dff5ef;display:grid;place-items:center;margin-bottom:20px;
+    }
+    .benefit-icon img{width:44px;height:44px;object-fit:contain}
+    .benefit h3{margin:0 0 10px;font-size:1.3rem;color:#fff}
+    .benefit p{margin:0;color:#d3e6ef}
+
+    /* ---------- Closing CTA ---------- */
+    .cta{text-align:center;padding:clamp(64px,9vw,100px) 0}
+    .cta h2{
+      margin:0 auto 16px;max-width:22ch;
+      font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.12;
+      letter-spacing:-.025em;color:var(--ink);
+    }
+    .cta p{margin:0 auto 32px;max-width:56ch;color:var(--muted);font-size:1.1rem}
+    .cta .btn-primary{background:var(--ink);color:#fff}
+    .cta .btn-primary:hover{background:var(--ink-2)}
+
+    /* ---------- Footer ---------- */
+    .site-footer{background:var(--ink);color:#c4dde9;padding:56px 0 40px}
+    .footer-grid{
+      display:flex;flex-wrap:wrap;gap:28px 48px;
+      align-items:flex-start;justify-content:space-between;
+      padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.14);
+    }
+    .site-footer .logo{font-size:1.55rem}
+    .footer-note{max-width:38ch;margin:14px 0 0;color:#a9c6d6}
+    .footer-nav{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    .footer-nav a{color:#e8f3f8;text-decoration:none;font-weight:600}
+    .footer-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+    .footer-legal{
+      display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;
+      padding-top:26px;font-size:.95rem;color:#a9c6d6;
+    }
+    .footer-legal p{margin:0}
+    .footer-legal .made{color:#e8f3f8;font-weight:700}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:960px){
+      .services-grid,.benefits-grid{grid-template-columns:1fr}
+      .service-card{max-width:560px}
+      .benefit{max-width:560px}
+    }
+    @media (max-width:820px){
+      .menu-button{display:inline-flex}
+      .nav-links{
+        display:none;position:absolute;left:0;right:0;top:100%;
+        flex-direction:column;align-items:stretch;gap:4px;
+        background:rgba(10,36,54,.98);padding:14px 20px 20px;
+        border-bottom:1px solid rgba(255,255,255,.14);
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{display:block;padding:13px 16px;font-size:1.05rem}
+      .nav-links a.nav-cta{margin:8px 0 0;text-align:center}
+      .hero{background:
+        linear-gradient(180deg,rgba(6,26,40,.92) 0%,rgba(8,42,64,.78) 100%),
+        url("assets/images/digital-marketing-meeting.jpg") center / cover no-repeat}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{transition:none !important;animation:none !important}
+    }
+  </style>
 </head>
-
 <body>
-    <!--Header-->
-    <header class="header">
-        <h1>Hori<span class="seo">seo</span>n</h1>
-        <nav>
-            <ul>
-                <li>
-                    <a href="#search-engine-optimization">Search Engine Optimization</a>
-                </li>
-                <li>
-                    <a href="#online-reputation-management">Online Reputation Management</a>
-                </li>
-                <li>
-                    <a href="#social-media-marketing">Social Media Marketing</a>
-                </li>
-            </ul>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="logo" href="#top" aria-label="Horiseon — back to top">Hori<span class="seo">seo</span>n<small>Social Solution Services</small></a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul class="nav-links" id="primary-menu">
+          <li><a href="#search-engine-optimization">Search Engine Optimization</a></li>
+          <li><a href="#online-reputation-management">Online Reputation Management</a></li>
+          <li><a href="#social-media-marketing">Social Media Marketing</a></li>
+          <li><a class="nav-cta" href="#benefits">Why Horiseon</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="eyebrow">Digital marketing, done right</p>
+          <h1 id="hero-heading">Get found. Get trusted. <span class="accent">Get chosen.</span></h1>
+          <p class="lede">Horiseon helps your business show up where customers are looking — and gives them every reason to pick you when they find you.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore our services</a>
+            <a class="btn btn-ghost" href="#benefits">See the benefits</a>
+          </div>
+          <ul class="hero-pillars">
+            <li>Search Engine Optimization</li>
+            <li>Online Reputation Management</li>
+            <li>Social Media Marketing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2 id="services-heading">Services that put your business in front of the right customers</h2>
+          <p>Three connected disciplines, one goal: more of the right people finding, trusting, and choosing your business.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" id="search-engine-optimization">
+            <div class="service-media">
+              <img src="assets/images/search-engine-optimization.jpg"
+                   alt="Laptop computer next to a notebook containing ideas for SEO"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">01</span>
+              <h3>Search Engine Optimization</h3>
+              <p>The dominance of mobile internet use means that users are searching for the right business as they travel, shop, or sit on their couch at home. Search Engine Optimization (SEO) allows you to increase your visibility and find the right customers for your business.</p>
+              <span class="service-tag">Be the answer they find first</span>
+            </div>
+          </article>
+
+          <article class="service-card" id="online-reputation-management">
+            <div class="service-media">
+              <img src="assets/images/online-reputation-management.jpg"
+                   alt="Laptop being used for developing Horiseon reputation management solutions"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">02</span>
+              <h3>Online Reputation Management</h3>
+              <p>The web is full of opinions, and some of these can be negative. Social media allows anyone with an internet connection to say whatever they want about your business. Online Reputation Management gives you the control over what potential customers see when they search for your business.</p>
+              <span class="service-tag">Own what customers see</span>
+            </div>
+          </article>
+
+          <article class="service-card" id="social-media-marketing">
+            <div class="service-media">
+              <img src="assets/images/social-media-marketing.jpg"
+                   alt="A meeting discussing social media marketing"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">03</span>
+              <h3>Social Media Marketing</h3>
+              <p>Social media continues to have a sizable influence on buying habits. Social media marketing helps you determine which platforms are suited to your brand, using analytics to find the right markets and increase your lead generation.</p>
+              <span class="service-tag">Turn followers into customers</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section section-tight-top" id="benefits" aria-labelledby="benefits-heading">
+      <div class="wrap">
+        <div class="benefits-band">
+          <div class="section-head">
+            <p class="eyebrow">Why it works</p>
+            <h2 id="benefits-heading">The benefits of being easy to find</h2>
+            <p>When customers can find you — and like what they see — growth gets simpler and cheaper.</p>
+          </div>
+
+          <div class="benefits-grid">
+            <article class="benefit">
+              <div class="benefit-icon">
+                <img src="assets/images/lead-generation.png"
+                     alt="Icon portraying lead generation"
+                     loading="lazy" decoding="async">
+              </div>
+              <h3>Lead Generation</h3>
+              <p>Inbound strategies for lead generation require less work for your business, bringing customers directly to your website.</p>
+            </article>
+
+            <article class="benefit">
+              <div class="benefit-icon">
+                <img src="assets/images/brand-awareness.png"
+                     alt="Icon portraying brand awareness"
+                     loading="lazy" decoding="async">
+              </div>
+              <h3>Brand Awareness</h3>
+              <p>Users find your business through paid and organic searches, increasing the search ranking and visibility for your business.</p>
+            </article>
+
+            <article class="benefit">
+              <div class="benefit-icon">
+                <img src="assets/images/cost-management.png"
+                     alt="Icon portraying cost management"
+                     loading="lazy" decoding="async">
+              </div>
+              <h3>Cost Management</h3>
+              <p>As the search ranking for your business increases, your advertising costs decrease, and you no longer need to advertise your page.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <h2 id="cta-heading">Ready to be the business customers find first?</h2>
+        <p>Start with the service that matches where you are today — search, reputation, or social — and build from there.</p>
+        <a class="btn btn-primary" href="#services">Browse Horiseon services</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="#top" aria-label="Horiseon — back to top">Hori<span class="seo">seo</span>n</a>
+          <p class="footer-note">Search engine optimization, online reputation management, and social media marketing for businesses that want to be found.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="#search-engine-optimization">Search Engine Optimization</a></li>
+            <li><a href="#online-reputation-management">Online Reputation Management</a></li>
+            <li><a href="#social-media-marketing">Social Media Marketing</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+          </ul>
         </nav>
-    </header>
+      </div>
+      <div class="footer-legal">
+        <p class="made">Made with ❤️️ by Horiseon</p>
+        <p>&copy; 2019 Horiseon Social Solution Services, Inc.</p>
+      </div>
+    </div>
+  </footer>
 
-    <figure>
-    <div class="hero"></div>
-    </figure>
+  <script>
+    (function () {
+      var button = document.querySelector('.menu-button');
+      var menu = document.getElementById('primary-menu');
+      if (!button || !menu) return;
 
-    <!--Main Content Section-->
-    <!--Deleted redundant id attributes-->
-    <!--Inserted alt attributes for img-->
-    <main>
-        <section class="content">
-            <article class="search-engine-optimization">
-                <img src="./assets/images/search-engine-optimization.jpg"
-                     alt="Laptop computer next to a notebook containing ideas for SEO" 
-                     id="search-engine-optimization" class="float-left">
-                <h2>Search Engine Optimization</h2>
-                <p>
-                    The dominance of mobile internet use means that users are searching for the right business as they
-                    travel, shop, or sit on their couch at home. Search Engine Optimization (SEO) allows you to increase
-                    your visibility and find the right customers for your business.
-                </p>
-            </article>
-            <article class="online-reputation-management">
-                <img src="./assets/images/online-reputation-management.jpg"
-                     alt="laptop being used for developing Horiseon reoutation management solutions"
-                     id="online-reputation-management" class="float-right">
-                <h2>Online Reputation Management</h2>
-                <p>
-                    The web is full of opinions, and some of these can be negative. Social media allows anyone with an
-                    internet connection to say whatever they want about your business. Online Reputation Management
-                    gives you the control over what potential customers see when they search for your business.
-                </p>
-            </article>
-            <article class="social-media-marketing">
-                <img src="./assets/images/social-media-marketing.jpg" 
-                     alt="A meeting discussing social media marketing"
-                     id="social-media-marketing" class="float-left">
-                <h2>Social Media Marketing</h2>
-                <p>
-                    Social media continues to have a sizable influence on buying habits. Social media marketing helps
-                    you determine which platforms are suited to your brand, using analytics to find the right markets
-                    and increase your lead generation.
-                </p>
-            </article>
-            <!--Description of benefit services-->
-        </section>
-        <aside class="benefits">
-            <article class="benefit-lead">
-                <h3>Lead Generation</h3>
-                <img src="./assets/images/lead-generation.png" 
-                     alt="An icon portraying lead generation" />
-                <p>
-                    Inbound strategies for lead generation require less work for your business, bringing customers
-                    directly to your website.
-                </p>
-            </article>
-            <article class="benefit-brand">
-                <h3>Brand Awareness</h3>
-                <img src="./assets/images/brand-awareness.png" 
-                     alt="A icon portraying brain awareness" />
-                <p>
-                    Users find your business through paid and organic searches, increasing the search ranking and
-                    visibility for your business.
-                </p>
-            </article>
-            <article class="benefit-cost">
-                <h3>Cost Management</h3>
-                <img src="./assets/images/cost-management.png" 
-                     alt="An icon portraying cost management" />
-                <p>
-                    As the search ranking for your business increases, your advertising costs decrease, and you no
-                    longer need to advertise your page.
-                </p>
-            </article>
-        </aside>
-    </main>
-   
-    <!--Footer-->
-    <footer class="footer">
-        <h4>Made with ❤️️ by Horiseon</h4>
-        <p>
-            &copy; 2019 Horiseon Social Solution Services, Inc.
-        </p>
-    </footer>
+      function setOpen(open) {
+        menu.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+      }
+      button.addEventListener('click', function () {
+        setOpen(!menu.classList.contains('open'));
+      });
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.classList.contains('open')) {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    })();
+  </script>
 </body>
-
 </html>
-
-<!--Referenced pkriengsiri horiseon-code-refactor index.html file from github-->
